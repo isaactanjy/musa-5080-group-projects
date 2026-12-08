@@ -3,7 +3,7 @@ title: "Dark Pedestrian Crash Model"
 format: html
 ---
 
-## Setup
+# Model Setup & Data Collection
 
 ```{r}
 # Data: crashes (primary) + street poles + ACS + arterials + SEPTA bus stops
@@ -230,9 +230,13 @@ nn_feature <- function(yr, k = 3) {
 nn_feats <- map_dfr(2021:2024, nn_feature)
 ```
 
+# Building Models
+
 ## 8. Models
 
 ### Model data and out-of-time split
+
+This block creates the final dataset the model trains on and then splits it into training and test sets by year, temporal cross-validation.
 
 ```{r}
 model_df <- panel |>
@@ -252,6 +256,8 @@ test  <- model_df |> filter(year == 2024)
 
 ### Formulas
 
+This block creates a `lean` and `full` model for comparison. The `lean` model is kept as the final one.
+
 ```{r}
 # No year fixed effect (2024 is unseen). Race/income are NOT predictors.
 # LEAN model: one feature per idea, built up in steps so each addition can be judged.
@@ -262,7 +268,7 @@ f_light  <- update(f_street, . ~ . + log(light_nn3) +
                                      log1p(day_ped_lag1):log(light_nn3)) # walkers far from lights
 f_lean   <- update(f_light,  . ~ . + pct_noveh)                         # car-free households
 
-# FULL model (all 20 features): kept only as the "tried and dropped" comparison
+# FULL model (all 20 features): kept only as the "tried and dropped" comparison. This is just to test what the results would be. 
 f_full <- dark_ped ~ log1p(dark_ped_lag1) + log1p(day_ped_lag1) + log1p(all_crash_lag1) +
   dark_ped_prior_mean + log(dark_ped_nn3) +
   log1p(dark_all_lag1) + log1p(speed_lag1) + log1p(ksi_lag1) +
@@ -273,6 +279,8 @@ f_full <- dark_ped ~ log1p(dark_ped_lag1) + log1p(day_ped_lag1) + log1p(all_cras
 ```
 
 ### Fit models
+
+The `lean` model is the final one.
 
 ```{r}
 models <- list(hist   = glm(f_hist,   family = poisson, data = train),
@@ -297,6 +305,8 @@ sum(residuals(m_pois, type = "pearson")^2) / df.residual(m_pois)   # overdispers
 
 ## 9. Evaluation on 2024
 
+2024 is the held out temporal set.
+
 ### Predictions
 
 ```{r}
@@ -317,6 +327,10 @@ test <- test |>
 
 ### Model comparison
 
+The capture rate in the top 2% and 5% are included to measure resource allocation under a city budget
+
+If the city acted on the model's highest ranked cells, how many of next year's crashes would actually happen there?
+
 ```{r}
 nohist <- test$dark_ped_prior_mean == 0
 
@@ -333,6 +347,16 @@ comparison <- map_dfr(c(names(models), "naive"), function(nm) {
 })
 comparison |> mutate(across(where(is.numeric), ~ round(.x, 3)))
 ```
+
+The different percentages stand for different possible budgets:
+
+| Budget | Cells | Area        | Lean model | Past hotspots | Random |
+|--------|-------|-------------|------------|---------------|--------|
+| 2%     | \~85  | \~3 sq mi   | 15.4%      | 13.2%         | \~2%   |
+| 5%     | \~212 | \~7.6 sq mi | 29.1%      | 27.9%         | \~5%   |
+| 10%    | \~423 | \~15 sq mi  | 50.2%      | 41.3%         | \~10%  |
+
+At a budget of 10% highest cells, the model captures over half of the crashes, better than a model focusing on just the past hotspots and a completely random model.
 
 ### OLS check and predicted vs. actual totals
 
@@ -356,6 +380,8 @@ summary(logo$MAE)
 ggplot(logo, aes(mean_actual, MAE)) + geom_point() +
   labs(title = "Spatial CV: error vs. crash level by tile") + theme_minimal()
 ```
+
+The graph above shows that the model generalizes evenly to places it hasn't seen.
 
 ## 11. Moran's $I$ on 2024 Errors
 
@@ -437,7 +463,7 @@ ggplot(test_sf) +
 ## 13. Predicted vs. Actual 2024
 
 ```{r}
-test_sf |>
+pred_map <- test_sf |>
   select(Actual = dark_ped, Predicted = pred_pois) |>
   pivot_longer(c(Actual, Predicted)) |>
   ggplot() +
@@ -446,4 +472,6 @@ test_sf |>
   facet_wrap(~ name) +
   labs(title = "Pedestrian crashes after dark per cell, 2024", fill = "Crashes") +
   theme_void()
+
+pred_map
 ```
