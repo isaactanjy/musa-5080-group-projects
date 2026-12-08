@@ -9,12 +9,7 @@ format: html
 # Data: crashes (primary) + street poles + ACS + arterials + SEPTA bus stops
 # Unit: ~1,000 ft fishnet cell x year | Outcome: count of pedestrian crashes in the dark
 # Train: outcome years 2021-2023 | Test (out-of-time): 2024
-#
-# Assumes these already exist in the R environment:
-#   crashes   (sf points, all crashes)
-#   philly    (sf, city boundary)
-#   arterials (sf lines, street centerlines filtered to class 2 = major, 3 = minor)
-#   bus_stops (sf points, or a data frame with stop_lon / stop_lat)
+
 # Needs a Census API key for tidycensus.
 
 library(tidyverse)
@@ -22,6 +17,11 @@ library(sf)
 library(FNN)        # k-nearest-neighbor distances
 library(spdep)      # Moran's I
 library(tidycensus) # ACS
+
+philly <- st_read('philly.geojson')
+crashes <- st_read('crashes.geojson')
+bus_stops <- st_read('bus_stops.geojson')
+arterials <- st_read('arterials.geojson')
 
 crs_ft    <- 2272   # PA State Plane South, feet
 cell_size <- 1000   # feet
