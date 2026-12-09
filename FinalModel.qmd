@@ -8,6 +8,22 @@ format: html
 
 # Executive Summary
 
+The model we have built predicts potential traffic accidents that happen after dark in Philadelphia. Adopting this model would change how the city government decides where to spend its budget on nighttime pedestrian safety. Instead of reacting to where crashes have already clustered (hotspot analysis), city officials could use the model outputs to rank every part of Philadelphia by how many pedestrian crashes after dark it is likely to see next year. They can then direct lighting repairs, crossing upgrades, and enforcement to the places at the highest risk.
+
+The model we built utilizes public data, such as past crash records, streetlight and pole inventories, arterial roads, SEPTA bus stops, and the ACS commuting and car-ownership data. This input data can be refreshed each year as new crash data or updated streetlight inventories are added to the database.
+
+The model was trained on crashes from 2021 to 2023, and then it was tested by predicting the 2024 outcomes. This was then referenced to the 2024 ground truth to see how many of 2024's dark pedestrian crashes fell inside the cells the model ranked highest. The city of Philadelphia was divided into roughly 1,000 foot grid cells, and the results depend on the budget cut-off set. For the:
+
+1.  Top 2% of cells (about 3 square miles): 15.4% of crashes, versus 13.2% for a list of past hotspots and about 2% for random selection
+2.  Top 5% of cells (about 7.6 square miles): 29.1%, versus 27.9% for past hotspots and about 5% at random
+3.  Top 10% of cells (about 15 square miles): 50.2%, versus 41.3% for past hotspots and about 10% at random
+
+From this results, the model is about 5 times better than chance at every budget. It also has a slight edge over simply retargeting past hotpots, but this advantage grows as the budget increases. The model is able to do so because it combines each cell's crash record and its distance to dark pedestrian crashes with the amount of daytime pedestrian activity, overall traffic crashes, arterial road length, bus stop density, the share of car-free households, and how far the cell is to the nearest streetlight. It also tests whether places with many walkers and sparse lighting are especially dangerous.
+
+The City of Philadelphia officials should treat the output as a prioritization tool for their resources. While this model predicts where crashes are likely to happen, it cannot fully replace the engineering review of specific intersections. Its edge over past hotspots is modest at small budgets, so the case for adoption is strongest for programs that can cover meaningful areas, such as citywide lighting audits or multi-year capital plans.
+
+We recommend piloting the model for the next budget cycle by using it to shortlist cell areas for lighting and crossing investments and to track whether treated cells see fewer dark pedestrian crashes.
+
 # Exploratory Analysis & Data Decisions
 
 ```{r}
