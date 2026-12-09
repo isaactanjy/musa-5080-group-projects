@@ -1,9 +1,14 @@
 ---
 title: "Dark Pedestrian Crash Model"
+subtitle: "MUSA 5080 · Final Assigment"
+author: "Michael Pincus, Isaac Tan, Nathan Leroy"
+date: last-modified
 format: html
 ---
 
-# Model Setup & Data Collection
+# Executive Summary
+
+# Exploratory Analysis & Data Decisions
 
 ```{r}
 # Data: crashes (primary) + street poles + ACS + arterials + SEPTA bus stops
@@ -294,7 +299,7 @@ m_pois  <- models$lean                           # FINAL model
 m_ols   <- lm(f_final, data = train)            # the OLS version you "tried and dropped"
 ```
 
-### Final model summary (pseudo-$R^2$) 
+### Final model summary (pseudo-$R^2$)
 
 ```{r}
 summary(m_pois)
@@ -475,3 +480,19 @@ pred_map <- test_sf |>
 
 pred_map
 ```
+
+# Limitations & Safeguards
+
+# Group Statement
+
+## Michael
+
+I contributed to...
+
+## Isaac
+
+I contributed to the executive summary and quarto write-up
+
+## Nathan
+
+I contributed to...

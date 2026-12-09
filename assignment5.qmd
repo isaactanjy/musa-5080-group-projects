@@ -24,7 +24,7 @@ Build a model that predicts **single-family sale prices in Chicago, 2023–2025*
 ### A real test
 
 | File | What's in it |
-|------------------------------------|------------------------------------|
+|----|----|
 | `chicago_train.csv` | About 80% of the houses, **with** sale prices |
 | `chicago_test.csv` | The other 20%, **without** sale prices. You predict them; we score you. |
 
@@ -61,7 +61,7 @@ No features built from other houses' sale prices.
 ### Please include in your final rendered qmd for this assignment:
 
 |  |  |
-|------------------------------------|------------------------------------|
+|----|----|
 | **Model log** | Every model you tried, in order, with CV RMSE and Moran's I. Each row has a note saying why you tried it. |
 | **Features** | Incorporate the feature engineering tricks - including the spatial ones covered these past few weeks. |
 | **Diagnostics** | Residual maps for your baseline and final model, and what changed. |
