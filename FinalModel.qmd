@@ -26,6 +26,8 @@ We recommend piloting the model for the next budget cycle by using it to shortli
 
 # Exploratory Analysis & Data Decisions
 
+We assembled crash records, streetlight and pole inventories, arterial roads, SEPTA bus stops, and ACS tract data for Philadelphia. All layers were projected to a feet-based coordinate system so distances are measured consistently, and each crash was flagged as pedestrian-involved, dark, speeding related, or fatal/serious injury. Our outcome is the count of pedestrian crashes in the dark per grid cell per year
+
 ```{r}
 # Data: crashes (primary) + street poles + ACS + arterials + SEPTA bus stops
 # Unit: ~1,000 ft fishnet cell x year | Outcome: count of pedestrian crashes in the dark
