@@ -328,7 +328,7 @@ sum(residuals(m_pois, type = "pearson")^2) / df.residual(m_pois)   # overdispers
 
 ## 9. Evaluation on 2024
 
-2024 is the held out temporal set.
+2024 is the held out temporal set. We judged the model on how well it would guide a real budget
 
 ### Predictions
 
@@ -419,6 +419,8 @@ moran.test(test_sf$error, lw, zero.policy = TRUE)
 
 ## 12. Who Wins and Who Loses
 
+Because the model would be used to direct public resources, we checked who would benefit from this. For groups defined by income, race, lighting, and crash history, we compared each group's share of actual crashes with its share of top-ranked cells and measured prediction errors
+
 ### Group assignments
 
 ```{r}
@@ -483,6 +485,8 @@ ggplot(test_sf) +
   theme_void()
 ```
 
+From this figure, the under-predicted areas shown in red on the error map are where the model is most likely to miss a need.
+
 ## 13. Predicted vs. Actual 2024
 
 ```{r}
@@ -498,6 +502,8 @@ pred_map <- test_sf |>
 
 pred_map
 ```
+
+This side-by-side figure shows that the model reproduces the main geography of 2024 dark pedestrian crashes with high-risk areas being in the same general parts of the city. It is less precise at the level of individual cells, which is why we recommend using it for prioritization rather than point forecasts
 
 # Limitations & Safeguards
 
