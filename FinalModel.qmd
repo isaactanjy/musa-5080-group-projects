@@ -507,16 +507,20 @@ This side-by-side figure shows that the model reproduces the main geography of 2
 
 # Limitations & Safeguards
 
+Our project is not without limitations. First, the dataset of reported crashes does not include near misses and unreported crashes. As such, places where crashes are more likely to be reported and recorded may appear riskier than they are. Second, the model's short training window of 2021 to 2023 may not hold up through changes in travel decisions, street design, or enforcement patterns. Lastly, the advantage over looking at past hotspots is modest at best for small budgets.
+
+For safeguards, we ensured that there was no data leakage by separating the training and validation data by the year. As the training data did not use 2024 data, the test results reflect the actual forecasting conditions. We also used spatial cross-validation to hold out one-mile tiles at a time to demonstrate how the model did not depend on memorizing particular neighborhoods.
+
 # Group Statement
 
 ## Michael
 
-I contributed to...
+I contributed to the data gathering and code
 
 ## Isaac
 
-I contributed to the executive summary and quarto write-up
+I contributed to the executive summary, quarto write-up, and wrote the slides
 
 ## Nathan
 
-I contributed to...
+I did data gathering and wrote the slides
